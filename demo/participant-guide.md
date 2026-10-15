@@ -14,7 +14,8 @@ npm run dev
 ```
 
 Open the local URL printed by Vite. In VS Code Chat, select **Local**, choose
-**Agent**, and enable **Run Subagent** under **Configure Tools**.
+**Agent**, and enable **Run Subagent** under **Configure Tools**. Use a clean
+worktree or disposable branch for workflows that change product files.
 
 ## 1. Start with one agent
 
@@ -67,6 +68,41 @@ Look for a sequence of research, implementation, focused testing, independent
 review, and final validation. Review the resulting changes before accepting
 them.
 
+## 5. Coordinate one end-to-end delivery
+
+Read the waitlist acceptance criteria:
+
+- `demo/waitlist-ticket.md`
+- `demo/handoff-contracts.md`
+
+Start a new chat and run:
+
+```text
+/orchestrate-waitlist-feature
+```
+
+This workflow combines several patterns on one task:
+
+1. The coordinator creates a compact shared context ledger.
+2. Codebase and interaction discovery run in parallel.
+3. A bounded implementation worker receives a self-contained handoff.
+4. Accessibility, privacy, and test reviews run independently.
+5. One verified blocker may trigger one focused repair.
+6. Tests, lint, and build provide the final stop signal.
+
+Open the tool-call details and compare each call with its job:
+
+| Job | Expected capability | Evidence to inspect |
+|---|---|---|
+| Discover | Read and search | Relevant files and existing patterns |
+| Implement | Read, search, edit, execute | A focused diff and test result |
+| Review | Read and search | Independent, file-backed findings |
+| Verify | Execute | Test, lint, and build exit status |
+
+Confirm that workers receive self-contained prompts rather than assumed chat
+history. The coordinator should carry forward decisions, constraints, and
+unresolved risk—not full transcripts.
+
 ## Verify your result
 
 ```bash
@@ -87,3 +123,5 @@ For each workflow, ask:
 2. Which tasks benefited from independent specialists?
 3. Did each agent have a bounded job and a clear stop condition?
 4. Was the extra orchestration worth its time and complexity?
+5. Which information crossed each handoff, and what was deliberately omitted?
+6. Did tool authority match each worker's responsibility?

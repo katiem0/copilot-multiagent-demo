@@ -51,23 +51,46 @@ After the presentation, use the
 | 3. Specialist review | Delegate accessibility, privacy, and test reviews | Parallel fan-out / fan-in |
 | 4. Feature delivery | Research, implement, and verify a small UI change | Sequential coordinator / worker |
 
+## Try the end-to-end workflow
+
+The **Delivery Orchestrator** combines the foundation patterns into one
+end-to-end delivery system. It coordinates discovery, delegated
+implementation, parallel evaluation, one bounded repair loop, and final
+verification for a capacity-aware waitlist feature.
+
+- [Participant guide](demo/participant-guide.md)
+- [Waitlist feature ticket](demo/waitlist-ticket.md)
+- [Handoff contracts](demo/handoff-contracts.md)
+
+Run the full workflow in a new Copilot chat:
+
+```text
+/orchestrate-waitlist-feature
+```
+
 ## Repository map
 
 ```text
 .github/
   agents/         Focused workers and coordinators
   prompts/        Reusable slash-command workflows
-  skills/         Discoverable review playbook
+  skills/         Playbooks plus an invocation-disabled advanced example
   copilot-instructions.md
 demo/
   participant-guide.md Self-guided exercises for participants
+  handoff-contracts.md Agent-to-agent context contract examples
   registration-ticket.md Acceptance criteria for the registration flow
+  waitlist-ticket.md   Acceptance criteria for the waitlist workflow
 src/
   components/     Event cards and the registration feature
   data/           Synthetic event data
-slides/
-  multi-agent-orchestration-part1.pptx
 ```
+
+The invocation-disabled
+[`release-evidence-example`](.github/skills/release-evidence-example/SKILL.md)
+skill shows how a larger skill can bundle a deterministic script, detailed
+references, and a reusable report template. It is reference material and is
+not part of the live demo workflow.
 
 ## Safe demo practices
 
