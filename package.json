@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "test": "vitest run",
+    "test:diagnosis": "vitest run --mode diagnosis --silent",
     "test:watch": "vitest",
     "preview": "vite preview"
   },

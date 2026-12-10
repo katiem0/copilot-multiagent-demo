@@ -97,14 +97,13 @@ chat for each model and save the first model's edits before running the
 second against the same starting code. For a small refactor, simplify the
 spot options in
 [RegistrationForm.tsx](src/components/RegistrationForm.tsx) without changing
-behavior. For diagnosis, use the same
-[registration form test](src/components/RegistrationForm.test.tsx) for both
-models: expect `updatesOptIn: false` when the checkbox is untouched, then
-find and fix why it fails. Keep the changed expectation between diagnosis
-runs, but put it back before the team review. Neither exercise needs another repo.
+behavior. For diagnosis, both models use the same opt-in
+[consent test](src/components/RegistrationForm.diagnosis.tsx). It fails on
+the unchanged form and is not part of `npm test`. Stash each source fix
+before switching models or moving to the team review.
 
 ```bash
-npm test -- src/components/RegistrationForm.test.tsx --silent
+npm run test:diagnosis
 ```
 
 ## Compare models by reviewer role
@@ -184,20 +183,12 @@ availability or defaults.
 | GPT-5.3-Codex / accessibility | Provider documents `low`, `medium`, `high`, `xhigh`. Start at the client default; consider higher effort for difficult focus or interaction reasoning. | Default context for the form and relevant modal code. Inspect any speed option; do not infer one from the model name. |
 | GPT-6.2 Astra / privacy and coordination | Use the client default initially; raise a supported level for ambiguous data flow or conflicting findings. Copy the actual supported levels from the menu; do not assume `none` is valid. | Default context for this review; extend for genuinely necessary broader evidence. OpenAI documents Fast/Ultrafast API service options, but these are not confirmed Copilot controls or Copilot prices. |
 
-**Poll-aligned walkthroughs (keep the core comparison unchanged):**
-
-- **Poll 1A:** Explain Auto/Fusion, then contrast their settings with one
-  pinned-model submenu. **1B:** Match model profiles to tasks, then explain
-  why these tasks use default context and effort. **1C:** Keep one model fixed,
-  show its supported effort levels, then point to context and any speed mode.
-- **Poll 2A:** Separate a speed setting from measured time to verified
-  completion. **2B:** Inspect displayed usage/cost and explain that extra
-  reasoning or more supplied context can cost more. **2C:** Verify the result
-  against criteria before recommending a different setting.
-- **Poll 3A:** Use one worker's task and run details to distinguish role from
-  model. **3B:** Show what the Test Reviewer returned and why the lighter
-  model may be enough for that check. **3C:** Compare intended and actual
-  worker models and settings; mark unexposed values **unavailable**.
+**Live walkthrough:** The opening polls gauge familiarity and current use;
+they don't change what you show. Explain automatic versus manual selection,
+match model profiles to tasks, and point to thinking effort, context usage
+versus capacity, and any available speed mode. Compare verified results,
+completion times, and total usage, then confirm which models handled the
+reviewer roles.
 
 **Before timing:** Record exact model ID/provider, harness, effort, context
 capacity and starting usage, speed mode, and whether each value is observed or
