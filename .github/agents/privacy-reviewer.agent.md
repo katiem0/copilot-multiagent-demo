@@ -2,6 +2,7 @@
 name: Privacy Reviewer
 description: Review Gatherly changes for personal-data collection, consent, exposure, logging, and minimization.
 user-invocable: false
+model: 'GPT-6.2 Astra'
 tools: ['read', 'search']
 ---
 

@@ -2,6 +2,7 @@
 name: Accessibility Reviewer
 description: Review Gatherly UI changes for accessible names, keyboard use, focus, semantics, and announced feedback.
 user-invocable: false
+model: 'GPT-5.3-Codex'
 tools: ['read', 'search']
 ---
 

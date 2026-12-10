@@ -2,6 +2,7 @@
 name: Test Reviewer
 description: Review changed Gatherly behavior for missing tests, brittle assertions, and unverified acceptance criteria.
 user-invocable: false
+model: 'Claude Haiku 5.5'
 tools: ['read', 'search']
 ---
 
